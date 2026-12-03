@@ -1,4 +1,4 @@
-/* 川崎沼田クリニック TOP（川崎沼田デザイン008） */
+/* 川崎沼田クリニック TOP（川崎沼田デザイン009） */
 (() => {
   'use strict';
   document.documentElement.classList.add('js');
@@ -82,8 +82,10 @@
 
   /* ---------- 「TOP」ボタンはスクロールしてから出す ---------- */
   const pagetop = document.querySelector('.pagetop');
+  const floatBox = document.querySelector('.float');
   if (pagetop) {
-    const onScroll = () => pagetop.classList.toggle('is-show', window.scrollY > 480);
+    /* 院長ブログの案内も、最初の画面の内容に重ならないよう、スクロールしてから出す */
+    const onScroll = () => { const on = window.scrollY > 480; pagetop.classList.toggle('is-show', on); if (floatBox) floatBox.classList.toggle('is-scrolled', on); };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
